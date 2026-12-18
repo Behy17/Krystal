@@ -1222,6 +1222,7 @@ body.is-menu-open .menu-list a:nth-child(7){transition-delay:.50s}
     var fileDrop  = document.getElementById("fileDrop");
     var fileList  = document.getElementById("fileList");
     var MAX_FILES = 10;
+    var MAX_FILE_BYTES = 5 * 1024 * 1024; /* 5 MB na fotku */
     var dt = ("DataTransfer" in window) ? new DataTransfer() : null;
 
     function renderFiles(){
@@ -1245,13 +1246,16 @@ body.is-menu-open .menu-list a:nth-child(7){transition-delay:.50s}
 
     function addFiles(fileArrLike){
       if(!dt) return;
+      var tooBig = false;
       Array.prototype.forEach.call(fileArrLike, function(file){
         if(dt.files.length >= MAX_FILES) return;
         if(file.type && file.type.indexOf("image/") !== 0) return;
+        if(file.size > MAX_FILE_BYTES){ tooBig = true; return; }
         dt.items.add(file);
       });
       fileInput.files = dt.files;
       renderFiles();
+      if(tooBig && typeof showNote === "function") showNote("Některé fotky jsou větší než 5 MB a nebyly přidány. Pošlete je prosím přes WhatsApp.", true);
     }
 
     function removeFile(index){

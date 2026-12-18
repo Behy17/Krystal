@@ -1996,14 +1996,15 @@ body.is-menu-open .menu-list a:nth-child(7){transition-delay:.50s}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://stone-krystal.cz/#organization",
   "name": "Krystal",
   "logo": "https://stone-krystal.cz/logo_transparent.png",
   "image": "https://stone-krystal.cz/og-image.jpg",
   "url": "https://stone-krystal.cz/",
   "telephone": "+420777670021",
   "email": "info@fa-krystal.cz",
-  "priceRange": "$$",
+  "priceRange": "12–200 Kč/m²",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Biskupská 3330/10",
@@ -2011,10 +2012,11 @@ body.is-menu-open .menu-list a:nth-child(7){transition-delay:.50s}
     "postalCode": "702 00",
     "addressCountry": "CZ"
   },
-  "areaServed": {
-    "@type": "Country",
-    "name": "Česká republika"
-  },
+  "areaServed": [
+    {"@type": "City", "name": "Ostrava"},
+    {"@type": "AdministrativeArea", "name": "Moravskoslezský kraj"},
+    {"@type": "Country", "name": "Česká republika"}
+  ],
   "taxID": "66138566",
   "vatID": "CZ6705281748",
   "description": "Podlahářství, renovace přírodního i umělého kamene a ošetření pohledového betonu."
@@ -2503,6 +2505,7 @@ body.is-menu-open .menu-list a:nth-child(7){transition-delay:.50s}
     var fileDrop  = document.getElementById("fileDrop");
     var fileList  = document.getElementById("fileList");
     var MAX_FILES = 10;
+    var MAX_FILE_BYTES = 5 * 1024 * 1024; /* 5 MB na fotku */
     var dt = ("DataTransfer" in window) ? new DataTransfer() : null;
 
     function renderFiles(){
@@ -2526,13 +2529,16 @@ body.is-menu-open .menu-list a:nth-child(7){transition-delay:.50s}
 
     function addFiles(fileArrLike){
       if(!dt) return;
+      var tooBig = false;
       Array.prototype.forEach.call(fileArrLike, function(file){
         if(dt.files.length >= MAX_FILES) return;
         if(file.type && file.type.indexOf("image/") !== 0) return;
+        if(file.size > MAX_FILE_BYTES){ tooBig = true; return; }
         dt.items.add(file);
       });
       fileInput.files = dt.files;
       renderFiles();
+      if(tooBig && typeof showNote === "function") showNote("Některé fotky jsou větší než 5 MB a nebyly přidány. Pošlete je prosím přes WhatsApp.", true);
     }
 
     function removeFile(index){

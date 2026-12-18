@@ -1,0 +1,19 @@
+# Jedna kanonická podoba URL: s příponou .html (shoduje se s canonical,
+# sitemap.xml, JSON-LD i interními odkazy). Varianta bez přípony se
+# přesměruje trvale (301). Vykřičník = přesměrovat i tehdy, když Netlify
+# stránku na adrese bez přípony umí obsloužit sám (pretty URLs).
+/brouseni-lesteni-mramoru     /brouseni-lesteni-mramoru.html     301!
+/caste-dotazy                 /caste-dotazy.html                 301!
+/cenik                        /cenik.html                        301!
+/epoxidove-podlahy            /epoxidove-podlahy.html            301!
+/kontakt                      /kontakt.html                      301!
+/o-nas                        /o-nas.html                        301!
+/ochrana-osobnich-udaju       /ochrana-osobnich-udaju.html       301!
+/osetreni-pohledoveho-betonu  /osetreni-pohledoveho-betonu.html  301!
+/podlaharske-prace            /podlaharske-prace.html            301!
+/realizace                    /realizace.html                    301!
+/renovace-drevenych-podlah    /renovace-drevenych-podlah.html    301!
+/renovace-kamene              /renovace-kamene.html              301!
+/renovace-teraca              /renovace-teraca.html              301!
+/sluzby                       /sluzby.html                       301!
+/sportovni-podlahy            /sportovni-podlahy.html            301!
